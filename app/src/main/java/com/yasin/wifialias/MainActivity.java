@@ -14,9 +14,10 @@ public class MainActivity extends Activity {
         tv.setTextSize(16);
         tv.setPadding(32, 32, 32, 32);
         tv.setText(
-                "WiFi Fake Name\n\n"
+                "WiFi Fake Name v1.1\n\n"
                 + "Settings-er Wi-Fi list-e ashol SSID-er bodle fake nam dekhay.\n"
-                + "Shudhu dekhano — ashol nam bodlay na, connection-e kichu hoy na.\n\n"
+                + "Shudhu dekhano — ashol nam bodlay na, connection-e kichu hoy na.\n"
+                + "v1.1: HiOS-eo kaj kore (display hook).\n\n"
                 + "Chalu korte:\n"
                 + "1. LSPosed Manager-e module-ta ON koro\n"
                 + "2. Scope-e Settings (com.android.settings) tick dao\n"
