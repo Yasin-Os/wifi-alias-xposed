@@ -8,6 +8,10 @@ tai connection-e kichu hoy na.
 class nei (obfuscated) — tai v1.0 kaj koreni. v1.1-e display layer-e
 `TextView.setText` hook jog kora hoyeche, tai HiOS-eo kaj kore.
 
+**v1.2:** notun sundor UI — dark clean design, fake-nam card list,
+setup steps, config help. App-e ekhon config file theke ashol
+mapping-o dekhay.
+
 ## Default fake nam
 
 | Ashol SSID | Dekhabe |
