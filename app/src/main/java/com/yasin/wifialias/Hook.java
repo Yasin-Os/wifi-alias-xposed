@@ -1,6 +1,7 @@
 package com.yasin.wifialias;
 
 import android.util.Log;
+import android.widget.TextView;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -19,6 +20,13 @@ import de.robv.android.xposed.callbacks.XC_LoadPackage;
  * Shows fake names (emoji allowed) instead of real SSIDs in the
  * Settings Wi-Fi list. DISPLAY ONLY: the real SSID is never changed,
  * so connecting still works exactly as before.
+ *
+ * v1.1: HiOS (TECNO) obfuscates its Wi-Fi classes, and its Settings
+ * APK has no WifiEntry/AccessPoint at all — so v1.0's getTitle hooks
+ * were silent no-ops. v1.1 also hooks TextView.setText in the
+ * Settings process and swaps any exact SSID text for its alias at
+ * the display layer. The getTitle hooks are kept for ROMs that do
+ * have those classes.
  *
  * Mapping comes from built-in defaults below, overridden/extended by
  * a config file at /data/local/tmp/wifi-alias.txt (UTF-8, one per line):
@@ -103,10 +111,38 @@ public class Hook implements IXposedHookLoadPackage {
         }
     }
 
+    // Display-layer hook: whatever sets the visible text of a TextView
+    // in Settings, swap an exact SSID for its fake name. Only the
+    // shown text changes; nothing underneath is touched.
+    private void hookTextView(ClassLoader cl) {
+        try {
+            Class<?> tv = XposedHelpers.findClass("android.widget.TextView", cl);
+            XposedHelpers.findAndHookMethod(tv, "setText",
+                    CharSequence.class, TextView.BufferType.class,
+                    new XC_MethodHook() {
+                        @Override
+                        protected void beforeHookedMethod(MethodHookParam param) {
+                            try {
+                                Object o = param.args[0];
+                                if (o == null) return;
+                                String a = getMap().get(o.toString());
+                                if (a != null) param.args[0] = a;
+                            } catch (Throwable t) {
+                                Log.w(TAG, "textview alias failed", t);
+                            }
+                        }
+                    });
+            Log.i(TAG, "hooked TextView.setText");
+        } catch (Throwable t) {
+            Log.i(TAG, "no TextView hook: " + t.getMessage());
+        }
+    }
+
     @Override
     public void handleLoadPackage(XC_LoadPackage.LoadPackageParam lpparam) {
         if (!"com.android.settings".equals(lpparam.packageName)) return;
         hookTitle(lpparam.classLoader, "com.android.settingslib.wifi.WifiEntry");
         hookTitle(lpparam.classLoader, "com.android.settingslib.wifi.AccessPoint");
+        hookTextView(lpparam.classLoader);
     }
 }
