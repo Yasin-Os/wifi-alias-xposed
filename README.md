@@ -1,8 +1,12 @@
-# WiFi Fake Name — LSPosed module
+# WiFi Fake Name — LSPosed module (v1.1)
 
 Settings-er Wi-Fi list-e ashol SSID-er bodle fake nam dekhay
 (emoji-o cholbe). **Shudhu dekhano** — ashol SSID bodlay na,
 tai connection-e kichu hoy na.
+
+**v1.1:** HiOS (TECNO)-er Settings APK-e `WifiEntry`/`AccessPoint`
+class nei (obfuscated) — tai v1.0 kaj koreni. v1.1-e display layer-e
+`TextView.setText` hook jog kora hoyeche, tai HiOS-eo kaj kore.
 
 ## Default fake nam
 
